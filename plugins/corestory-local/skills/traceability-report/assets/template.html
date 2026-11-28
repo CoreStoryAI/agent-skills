@@ -1,0 +1,704 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{REPORT_TITLE}} · CoreStory</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADK0lEQVR42u3bP+gcRRTA8c/++SFpVJDUgpEUtipqUNIYJIU2oqClKP6JWIiIiIWFIIJiERAUYiuCpTYBsVM0IqKoQRECWokB/ySY6O2txb7RISAm99vb3+/u5sFw7N6xM/OdN2/evveu6k8egBpz7McDOIirUJlO/sR7eB5/xL1+2Z22aNDhcbyAK+ycXIdrcO9UAOqY/GM4GpPvQhv6idscM9yN6+O6mQLAtXg5Okyd1qH+U7bUZ4+rp1K5Go9gT3Rc23mpYiEmA3AwJl/ZQGlx5aZO3i5R+QKgACgACoACIJN+kwH0UztC7UjP6UZYuR5b8Vb4eYytWhUAY720nMMRnFoVDUgqewwnspeZRZ7T4SN8jSdwS7wdNkvcame2A2AWAN/EgyPbpftw86rYgA9jlbYCynZlhl/js1t2TGAMAFsx0GoEAHVmU5IRXCqAeqT9VByhAqAAKAAKgAKgACgACoACoAAoAAqAAqAAKABWRto1mUeqbrnkCNI6AEhxwzq7TuU2a70F8pqmU3gKH8R1FSDWEkBvCL7W0V7DDXgFt+NJ/Obf8r9+nQDMs637Fe4wZJJOx70er+JGvHsx2lCv4KrP8RJuwvFskrP4XYtvcachYfNTpg3zVQSQcg4tPsZteAZn/0PN8+1xLLbHW5mhnI0NoFryqjeG2uFncashf9j+j2onA9niB9yPe8JYttn3owD4KwY5RqsuWPXL8L4hT/hiBmTm4hIySRsavBPa8EamIbMxAOyPAZ+Pz+222lC7eBaPhmX/IvNZugUMZ/IVTuNhHMY3aKv+5IHvDPXCl1otmlbgHJ7DpxZPj1eGwogvcQaH8GMMMtUSz0farqlA/HIc2g6AZcj3eCgcGpmRG1v+ee5YydEuMyyLtg778Db2xiCXVSuUbEwz1inQZIZl0ZaM295wZLolH9M9ut3mByQbsmeT4wGLGtISECkACoACYCEA1aYD+P0C13bjAHy2CwFMegy+nnXY75LJN1MC+MQQUGzyQMEOTr7Cz1MCaPC0Ibra7ODJkOJ5JyLqM8kfJ+qskyO4yxBo/GXi7dBHZOm4IXR1fiqX+G9AMgKBdPcfyQAAAABJRU5ErkJggg==" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&family=Roboto+Mono:wght@400;600;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* CoreStory brand tokens */
+    :root {
+      --cs-gold: #FFD83A;
+      --cs-gold-tint: #FFF6CC;
+      --cs-gold-tint-2: #FFEC99;
+      --cs-gold-line: #F0CF4A;
+      --cs-gold-ink: #6B5300;
+      --cs-black: #000000;
+      --cs-dark: #1A1A1A;
+      --cs-gray-900: #333333;
+      --cs-gray-700: #555555;
+      --cs-gray-500: #888888;
+      --cs-gray-300: #D6D6D6;
+      --cs-gray-200: #E6E6E6;
+      --cs-gray-100: #F2F2F2;
+      --cs-gray-50:  #F8F8F8;
+      --cs-amber: #FFAC00;
+      --cs-carnation: #EE4F61;
+      --cs-mint: #81E19D;
+      --cs-forest: #425F57;
+      --cs-teal: #378794;
+      --cs-cornflower: #71ABDD;
+      --cs-font: "Roboto", "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+      --cs-font-head: "Roboto Condensed", "Roboto", "Helvetica Neue", Arial, sans-serif;
+      --cs-font-mono: "Roboto Mono", Consolas, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: var(--cs-font);
+      font-size: 14px;
+      line-height: 1.5;
+      background: #ffffff;
+      color: var(--cs-dark);
+    }
+
+    #app { display: flex; height: 100vh; overflow: hidden; }
+
+    /* ── Sidebar ─────────────────────────────────────────── */
+    #sidebar {
+      width: 272px; min-width: 272px; height: 100%;
+      overflow-y: auto; background: var(--cs-gray-50);
+      border-right: 1px solid var(--cs-gray-200);
+      display: flex; flex-direction: column;
+    }
+    #sidebar-header { background: var(--cs-black); color: #fff; padding: 20px 20px 16px; flex-shrink: 0; border-bottom: 3px solid var(--cs-gold); }
+    #sidebar-header .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    #sidebar-header .brand-logo { display: block; height: 26px; width: auto; }
+    #sidebar-header .brand-title { font-family: var(--cs-font-head); font-weight: 600; font-size: 16px; letter-spacing: 0; color: #fff; }
+    #sidebar-header .subtitle { margin-top: 8px; font-size: 12px; color: rgba(255,255,255,0.72); font-weight: 400; line-height: 1.4; }
+
+    .nav-group { padding-bottom: 8px; }
+    .nav-group-header { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cs-gray-700); padding: 16px 16px 6px; }
+    .nav-item { display: block; padding: 8px 12px; color: var(--cs-gray-900); cursor: pointer; border-radius: 4px; margin: 2px 12px; line-height: 1.4; font-size: 13px; transition: all 0.1s ease-in-out; }
+    .nav-item:hover { background: var(--cs-gray-200); color: #000; }
+    .nav-item.active { background: var(--cs-gold); color: #000; font-weight: 600; }
+    .nav-item .nav-count { float: right; font-size: 11px; font-weight: 600; color: var(--cs-gray-500); }
+    .nav-item.active .nav-count { color: #000; }
+
+    .nav-footer { margin-top: auto; padding: 14px 18px; font-size: 11px; color: var(--cs-gray-500); border-top: 1px solid var(--cs-gray-200); line-height: 1.5; }
+
+    /* ── Middle panel ────────────────────────────────────── */
+    #middle-panel {
+      width: 290px; min-width: 290px; height: 100%;
+      overflow-y: auto; background: var(--cs-gray-100);
+      border-right: 1px solid var(--cs-gray-200);
+      display: none; flex-direction: column; flex-shrink: 0;
+    }
+    #middle-panel.visible { display: flex; }
+    .middle-panel-header { padding: 14px 16px 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cs-gray-700); border-bottom: 1px solid var(--cs-gray-200); flex-shrink: 0; background: var(--cs-gray-100); position: sticky; top: 0; z-index: 1; }
+    .epic-list-item { padding: 11px 16px; cursor: pointer; border-bottom: 1px solid var(--cs-gray-200); transition: background 0.1s; user-select: none; border-left: 3px solid transparent; display: flex; gap: 10px; align-items: flex-start; }
+    .epic-item-num { font-size: 11px; font-weight: 700; color: var(--cs-gray-500); min-width: 38px; padding-top: 1px; flex-shrink: 0; font-family: var(--cs-font-mono); }
+    .epic-list-item.active .epic-item-num { color: #000; }
+    .epic-item-body { flex: 1; min-width: 0; }
+    .epic-list-item:hover { background: var(--cs-gray-200); }
+    .epic-list-item.active { background: var(--cs-gold-tint); border-left-color: var(--cs-gold); }
+    .epic-item-name { font-size: 13px; font-weight: 600; color: var(--cs-dark); margin-bottom: 3px; line-height: 1.35; }
+    .epic-list-item.active .epic-item-name { color: #000; }
+    .epic-item-preview { font-size: 12px; color: var(--cs-gray-700); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .mp-class-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+
+    /* ── Content ─────────────────────────────────────────── */
+    #main { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+    #content { flex: 1; min-height: 0; overflow-y: auto; padding: 32px 44px; background: #fff; }
+    #content.narrow { max-width: 980px; }
+    .loading-msg { display: flex; align-items: center; justify-content: center; height: 200px; color: var(--cs-gray-500); font-size: 16px; }
+    .error-msg { background: #FFF0F2; border: 1px solid #F5B8C0; border-radius: 6px; padding: 16px 20px; color: #9E2433; font-size: 14px; margin: 24px 0; }
+
+    /* ── Cards ───────────────────────────────────────────── */
+    .card { background: #fff; border: 1px solid var(--cs-gray-200); border-radius: 3px; padding: 22px; margin-bottom: 16px; transition: border-color 0.15s; }
+    .card:hover { border-color: var(--cs-gray-300); }
+
+    /* ── Markdown ────────────────────────────────────────── */
+    .markdown-body h1 { font-family: var(--cs-font-head); font-size: 26px; font-weight: 600; margin-bottom: 20px; color: #000; line-height: 1.2; }
+    .markdown-body h2 { font-family: var(--cs-font-head); font-size: 21px; font-weight: 600; margin: 28px 0 12px; color: #000; padding-bottom: 8px; border-bottom: 1px solid var(--cs-gray-200); }
+    .markdown-body h3 { font-family: var(--cs-font-head); font-size: 17px; font-weight: 600; margin: 22px 0 10px; color: var(--cs-gray-900); }
+    .markdown-body p  { line-height: 1.65; color: var(--cs-gray-900); margin-bottom: 14px; }
+    .markdown-body ul, .markdown-body ol { padding-left: 24px; margin-bottom: 14px; }
+    .markdown-body li { margin-bottom: 6px; line-height: 1.6; color: var(--cs-gray-900); }
+    .markdown-body strong { font-weight: 700; color: #000; }
+    .markdown-body code { font-family: var(--cs-font-mono); color: var(--cs-forest); background: var(--cs-gray-100); padding:1px 4px; border-radius:3px; word-wrap: break-word; font-size: 0.84em; }
+    .markdown-body hr { border: none; border-top: 1px solid var(--cs-gray-200); margin: 28px 0; }
+
+    /* ── Section heading ─────────────────────────────────── */
+    .section-heading { font-family: var(--cs-font-head); font-size: 26px; font-weight: 600; color: #000; margin-bottom: 6px; display: flex; align-items: baseline; gap: 12px; flex-wrap:wrap; }
+    .section-heading { position: relative; padding-top: 12px; }
+    .section-heading::after { content: ""; position: absolute; top: 0; left: 0; width: 48px; height: 4px; background: var(--cs-gold); }
+    .section-heading span.count { font-family: var(--cs-font); font-size: 15px; font-weight: 400; color: var(--cs-gray-500); }
+    .section-sub { color: var(--cs-gray-700); font-size:13px; margin-bottom: 22px; line-height:1.5; }
+    .source-chip { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; background: var(--cs-gray-100); border: 1px solid var(--cs-gray-200); border-radius: 4px; padding: 3px 9px; font-size: 11px; font-family: var(--cs-font-mono); color: var(--cs-gray-700); white-space: nowrap; }
+    .source-chip .source-icon { opacity: 0.5; font-style: normal; }
+
+    /* ── Generic component/story bits ────────────────────── */
+    .component-name { font-family: var(--cs-font-head); font-size: 18px; font-weight: 600; color: #000; }
+    .component-desc { color: var(--cs-gray-900); line-height: 1.65; margin-bottom: 10px; font-size: 14px; }
+    .tagline { font-size: 13px; color: var(--cs-gray-700); font-style: italic; margin: 2px 0 12px; }
+    .story-title { font-family: var(--cs-font-head); font-size: 18px; font-weight: 600; color: #000; line-height: 1.35; }
+    .story-section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cs-gray-700); margin: 20px 0 7px; padding-bottom: 4px; border-bottom: 1px solid var(--cs-gray-100); }
+    .narrative { background: var(--cs-gray-100); border-left:3px solid var(--cs-gold); padding:12px 16px; border-radius:4px; font-style:italic; color: var(--cs-gray-900); margin:6px 0 4px; line-height:1.6; font-size:13.5px; }
+    .business-rules { padding-left: 20px; margin-bottom: 0; }
+    .business-rules li { margin-bottom: 6px; line-height: 1.6; color: var(--cs-gray-900); font-size: 13px; }
+    .resp-list { padding-left: 20px; }
+    .resp-list li { margin-bottom: 5px; line-height: 1.55; color: var(--cs-gray-700); font-size: 13px; }
+    .kv { font-size:13px; color: var(--cs-gray-900); line-height:1.6; }
+    .kv b { color:#000; }
+
+    /* ── Badges & chips ──────────────────────────────────── */
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; align-items:center; }
+    .badge-id { font-family: var(--cs-font-mono); font-size: 12px; font-weight: 700; background: #000; color: var(--cs-gold); border: 1px solid #000; border-radius: 4px; padding: 4px 9px; }
+    .pill { font-size: 12px; padding: 3px 10px; border-radius: 50rem; font-weight: 500; border:1px solid transparent; }
+    .pill-meta { background: var(--cs-gray-100); color: var(--cs-gray-900); border-color: var(--cs-gray-200); }
+    .pill-wave { background: var(--cs-gold-tint); color: var(--cs-gold-ink); border-color: var(--cs-gold-line); }
+    .pill-crit { background:#FFF0D1; color:#8A5A00; border-color: var(--cs-amber); font-weight:600; }
+
+    .chip { display:inline-flex; align-items:center; gap:4px; font-family: var(--cs-font-mono); font-size: 11px; border-radius: 4px; padding: 3px 8px; border:1px solid var(--cs-gray-200); background: var(--cs-gray-50); color: var(--cs-gray-700); }
+    a.xlink { text-decoration:none; cursor:pointer; }
+    .chip.clickable { cursor:pointer; transition: background 0.12s, border-color 0.12s; }
+    .chip-story { background: var(--cs-gold-tint); color: var(--cs-gold-ink); border-color: var(--cs-gold-line); }
+    .chip-story.clickable:hover { background: var(--cs-gold-tint-2); }
+    .chip-rule { background:#E6F1F3; color:#245A63; border-color:#B5D6DB; }
+    .chip-rule.clickable:hover { background:#D3E8EC; }
+    .chip-comp { background:#EAF2FA; color:#2F5F8A; border-color:#C3DBF0; }
+    .chip-comp.clickable:hover { background:#D9E8F6; }
+    .chip-ber { background:#EFEFEF; color: var(--cs-gray-900); border-color: var(--cs-gray-300); }
+    .chip-ber.clickable:hover { background: var(--cs-gray-200); }
+    .chip-ticket { background: var(--cs-gray-100); color: var(--cs-gray-900); border-color: var(--cs-gray-200); }
+    .chip-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+
+    /* class badges (BER) */
+    .cbadge { font-size:11px; font-weight:700; padding:3px 9px; border-radius:4px; text-transform:uppercase; letter-spacing:0.03em; }
+    .c-preserved { background:#E3F7E9; color:#1F6E43; }
+    .c-modified  { background:#FFF0D1; color:#8A5A00; }
+    .c-discarded { background:#EFEFEF; color:#555555; }
+    .c-missing   { background:#FDE6E9; color:#B32D3E; }
+    .star { color: var(--cs-amber); }
+
+    /* stance kinds (stories) */
+    .stance { margin-bottom:8px; }
+    .stance-kind { font-size:12px; font-weight:700; color: var(--cs-gray-900); }
+    .stance-text { font-size:13px; color: var(--cs-gray-900); line-height:1.55; }
+
+    /* tables */
+    table.grid { width:100%; border-collapse:collapse; margin-top:8px; font-size:12.5px; }
+    table.grid th { text-align:left; padding:0 12px 6px 0; font-size:11px; font-weight:600; color: var(--cs-gray-500); white-space:nowrap; border-bottom:1px solid var(--cs-gray-200); }
+    table.grid td { padding:7px 12px 7px 0; vertical-align:top; color: var(--cs-gray-900); line-height:1.5; border-bottom:1px solid var(--cs-gray-100); }
+    table.grid tr:last-child td { border-bottom:none; }
+    .mono { font-family: var(--cs-font-mono); font-size:11px; color: var(--cs-gray-500); }
+
+    pre.flow { background: var(--cs-gray-50); color: var(--cs-dark); border:1px solid var(--cs-gray-200); border-left: 3px solid var(--cs-gold); padding:18px 20px; border-radius:3px; overflow-x:auto; font-family: var(--cs-font-mono); font-size:12px; line-height:1.55; white-space:pre; }
+
+    .callout { border-radius:6px; padding:12px 16px; font-size:13px; line-height:1.6; margin: 10px 0; }
+    .callout-warn { background:#FFF0D1; border:1px solid var(--cs-amber); color:#8A5A00; }
+    .callout-info { background:#EAF2FA; border:1px solid #A9CBEA; color:#2F5F8A; }
+    .callout-crit { background:#FDE6E9; border:1px solid var(--cs-carnation); color:#B32D3E; }
+
+    /* stats strip */
+    .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin: 4px 0 8px; }
+    .stat { background: #fff; border:1px solid var(--cs-gray-200); border-top: 3px solid var(--cs-gold); border-radius:4px; padding:14px 16px; }
+    .stat .v { font-family: var(--cs-font-head); font-size:28px; font-weight:700; color:#000; line-height:1.1; }
+    .stat .l { font-size:12px; font-weight:600; color: var(--cs-gray-900); margin-top:4px; }
+    .stat .d { font-size:11px; color: var(--cs-gray-500); margin-top:2px; line-height:1.4; }
+
+    .summary-bar { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 14px; }
+    .summary-seg { flex:1; min-width:120px; border-radius:8px; padding:12px 14px; text-align:center; }
+    .summary-seg .n { font-family: var(--cs-font-head); font-size:24px; font-weight:700; line-height:1; }
+    .summary-seg .k { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; margin-top:5px; }
+    .uc-switch{display:flex;gap:6px;margin-top:14px}
+    .uc-tab{font-family:inherit;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:5px;padding:4px 16px;cursor:pointer;transition:all .12s}
+    .uc-tab:hover{background:rgba(255,216,58,.15);border-color:var(--cs-gold)}
+    .uc-tab.active{background:var(--cs-gold);color:#000;border-color:var(--cs-gold)}
+    .uc-tab:focus-visible, .nav-item:focus-visible { outline: 2px solid var(--cs-gold); outline-offset: 2px; }
+    .footband { background: #000; padding:10px 36px; font-size:11px; color: rgba(255,255,255,0.65); letter-spacing:.04em; display:flex; justify-content:space-between; align-items:center; gap: 16px; flex-shrink:0; }
+    .footband .brand { display:inline-flex; align-items:center; gap:8px; font-family: var(--cs-font-head); font-weight:600; font-size: 13px; letter-spacing: 0; color: var(--cs-gold); white-space: nowrap; }
+    .footband .brand img { height: 16px; width: auto; display:block; }
+  </style>
+</head>
+<body>
+<div id="app">
+  <nav id="sidebar">
+    <div id="sidebar-header">
+      <div class="brand"><img class="brand-logo" src="data:image/png;base64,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" alt="CoreStory" /><span class="brand-title">Master Traceability</span></div>
+      <div class="brand-title" id="sidebar-title" style="margin-top:10px">{{SIDEBAR_TITLE}}</div>
+      <div class="uc-switch" id="uc-switch"></div>
+      <div class="subtitle" id="uc-subtitle">{{SIDEBAR_SUBTITLE}}</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-header">Traceability views</div>
+      <div class="nav-item active" data-view="overview" onclick="navigate('overview', this)">Overview</div>
+      <div class="nav-item" data-view="stories" onclick="navigate('stories', this)">User Stories <span class="nav-count" id="nc-stories"></span></div>
+      <div class="nav-item" data-view="legacy" onclick="navigate('legacy', this)">Legacy Behavior <span class="nav-count" id="nc-legacy"></span></div>
+      <div class="nav-item" data-view="target" onclick="navigate('target', this)">Target Design <span class="nav-count" id="nc-target"></span></div>
+      <div class="nav-item" data-view="ber" onclick="navigate('ber', this)">Behavioral Equivalence <span class="nav-count" id="nc-ber"></span></div>
+    </div>
+    <div class="nav-footer">Two-sided traceability tree.<br/>Click any <span class="chip chip-story" style="padding:1px 5px">US-1.x</span> <span class="chip chip-rule" style="padding:1px 5px">BR-nn</span> <span class="chip chip-comp" style="padding:1px 5px">component</span> <span class="chip chip-ber" style="padding:1px 5px">BER-nn</span> to jump.</div>
+  </nav>
+
+  <div id="middle-panel"></div>
+  <div id="main">
+    <main id="content"><div class="loading-msg">Loading…</div></main>
+    <footer class="footband"><span>Delivered by CoreStory &middot; AI-Native Forward-Engineering. {{FOOTER}}</span><span class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADK0lEQVR42u3bP+gcRRTA8c/++SFpVJDUgpEUtipqUNIYJIU2oqClKP6JWIiIiIWFIIJiERAUYiuCpTYBsVM0IqKoQRECWokB/ySY6O2txb7RISAm99vb3+/u5sFw7N6xM/OdN2/evveu6k8egBpz7McDOIirUJlO/sR7eB5/xL1+2Z22aNDhcbyAK+ycXIdrcO9UAOqY/GM4GpPvQhv6idscM9yN6+O6mQLAtXg5Okyd1qH+U7bUZ4+rp1K5Go9gT3Rc23mpYiEmA3AwJl/ZQGlx5aZO3i5R+QKgACgACoACIJN+kwH0UztC7UjP6UZYuR5b8Vb4eYytWhUAY720nMMRnFoVDUgqewwnspeZRZ7T4SN8jSdwS7wdNkvcame2A2AWAN/EgyPbpftw86rYgA9jlbYCynZlhl/js1t2TGAMAFsx0GoEAHVmU5IRXCqAeqT9VByhAqAAKAAKgAKgACgACoACoAAoAAqAAqAAKABWRto1mUeqbrnkCNI6AEhxwzq7TuU2a70F8pqmU3gKH8R1FSDWEkBvCL7W0V7DDXgFt+NJ/Obf8r9+nQDMs637Fe4wZJJOx70er+JGvHsx2lCv4KrP8RJuwvFskrP4XYtvcachYfNTpg3zVQSQcg4tPsZteAZn/0PN8+1xLLbHW5mhnI0NoFryqjeG2uFncashf9j+j2onA9niB9yPe8JYttn3owD4KwY5RqsuWPXL8L4hT/hiBmTm4hIySRsavBPa8EamIbMxAOyPAZ+Pz+222lC7eBaPhmX/IvNZugUMZ/IVTuNhHMY3aKv+5IHvDPXCl1otmlbgHJ7DpxZPj1eGwogvcQaH8GMMMtUSz0farqlA/HIc2g6AZcj3eCgcGpmRG1v+ee5YydEuMyyLtg778Db2xiCXVSuUbEwz1inQZIZl0ZaM295wZLolH9M9ut3mByQbsmeT4wGLGtISECkACoACYCEA1aYD+P0C13bjAHy2CwFMegy+nnXY75LJN1MC+MQQUGzyQMEOTr7Cz1MCaPC0Ibra7ODJkOJ5JyLqM8kfJ+qskyO4yxBo/GXi7dBHZOm4IXR1fiqX+G9AMgKBdPcfyQAAAABJRU5ErkJggg==" alt="" />CoreStory</span></footer>
+  </div>
+</div>
+
+<script type="application/json" id="report-config">{{CONFIG_JSON}}</script>
+{{DATA_BLOCKS}}
+<script>
+  // ── Minimal markdown renderer (self-contained; replaces the CDN library) ──
+  function mdToHtml(md){
+    if(!md) return '';
+    const s = String(md).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const inl = t => t
+      .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+      .replace(/`([^`]+)`/g,'<code>$1</code>')
+      .replace(/\*([^*]+)\*/g,'<em>$1</em>');
+    return s.split(/\n{2,}/).map(b=>{
+      b=b.trim(); if(!b) return '';
+      if(/^### /.test(b)) return '<h3>'+inl(b.slice(4))+'</h3>';
+      if(/^## /.test(b))  return '<h2>'+inl(b.slice(3))+'</h2>';
+      if(/^# /.test(b))   return '<h1>'+inl(b.slice(2))+'</h1>';
+      const lines=b.split('\n');
+      if(lines.every(l=>/^[-*]\s/.test(l.trim()))) return '<ul>'+lines.map(l=>'<li>'+inl(l.trim().slice(2))+'</li>').join('')+'</ul>';
+      if(lines.every(l=>/^\d+\.\s/.test(l.trim()))) return '<ol>'+lines.map(l=>'<li>'+inl(l.trim().replace(/^\d+\.\s/,''))+'</li>').join('')+'</ol>';
+      return '<p>'+inl(b.replace(/\n/g,'<br>'))+'</p>';
+    }).join('');
+  }
+
+  // ── Report configuration (injected by build.py) ────────
+  const CONFIG = (function(){
+    try { return JSON.parse(document.getElementById('report-config').textContent); }
+    catch(e){ return {report_title:'Master Traceability Report', sidebar_title:'', sidebar_subtitle:'', use_cases:[]}; }
+  })();
+  const USE_CASES = CONFIG.use_cases || [];
+
+  // ── State ──────────────────────────────────────────────
+  let storiesDoc=null, legacyDoc=null, targetDoc=null, berDoc=null;
+  let storyMap={}, ruleMap={}, compMap={}, berMap={};
+  let currentView='overview';
+  let currentUC=null;
+  let F = { stories:'stories.json', legacy:'legacy.json', target:'target.json', ber:'ber.json' };
+
+  function has(a){ return Array.isArray(a) && a.length>0; }
+  function nonEmpty(v){ return v!==undefined && v!==null && v!=='' && !(Array.isArray(v) && !v.length); }
+
+  function loadUC(uc){
+    try {
+      // A missing payload is tolerated: it renders as an empty document.
+      const readData = id => { const el=document.getElementById(id); return el ? (JSON.parse(el.textContent)||{}) : {}; };
+      storyMap={}; ruleMap={}; compMap={}; berMap={};
+      storiesDoc = readData('data-stories-'+uc);
+      legacyDoc  = readData('data-legacy-'+uc);
+      targetDoc  = readData('data-target-'+uc);
+      berDoc     = readData('data-ber-'+uc);
+      const pre = String(uc).toLowerCase();
+      F = { stories:pre+'-stories.json', legacy:pre+'-legacy.json', target:pre+'-target.json', ber:pre+'-ber.json' };
+
+      (storiesDoc.stories||[]).forEach((x,i)=>storyMap[x.id]={idx:i, title:x.title});
+      (legacyDoc.business_rules||[]).forEach((x,i)=>ruleMap[x.id]={idx:i, kind:'br', desc:x.description});
+      (legacyDoc.parity_traps||[]).forEach((x,i)=>{ if(!ruleMap[x.id]) ruleMap[x.id]={idx:(legacyDoc.business_rules||[]).length+i, kind:'pt', desc:x.parity_trap}; });
+      (targetDoc.components||[]).forEach((x,i)=>compMap[x.id]={idx:i, name:x.name});
+      (berDoc.classifications||[]).forEach((x,i)=>berMap[x.id]={idx:i, behavior:x.behavior, class:x.class});
+
+      document.getElementById('nc-stories').textContent = (storiesDoc.stories||[]).length;
+      document.getElementById('nc-legacy').textContent  = (legacyDoc.business_rules||[]).length;
+      document.getElementById('nc-target').textContent  = (targetDoc.components||[]).length;
+      document.getElementById('nc-ber').textContent     = (berDoc.classifications||[]).length;
+
+      navigate('overview', document.querySelector('.nav-item[data-view="overview"]'));
+    } catch(err){
+      document.getElementById('content').innerHTML = `<div class="error-msg"><strong>Error loading data:</strong><br>${esc(err.message)}</div>`;
+    }
+  }
+  function ucById(id){ return USE_CASES.find(u=>u.id===id) || null; }
+  function switchUC(uc){
+    currentUC = uc;
+    document.querySelectorAll('.uc-tab').forEach(b=>b.classList.toggle('active', b.dataset.uc===uc));
+    const u = ucById(uc) || {};
+    const sub = u.subtitle || CONFIG.sidebar_subtitle || '';
+    document.getElementById('uc-subtitle').innerHTML = esc(sub).replace(/\n/g,'<br/>');
+    const rt = CONFIG.report_title || 'Master Traceability Report';
+    document.title = rt + (USE_CASES.length>1 ? ' — '+(u.label||uc) : '') + ' · CoreStory';
+    loadUC(uc);
+  }
+  function initChrome(){
+    const st = document.getElementById('sidebar-title');
+    if (st){ st.textContent = CONFIG.sidebar_title || ''; st.style.display = CONFIG.sidebar_title ? '' : 'none'; }
+    const sw = document.getElementById('uc-switch');
+    // 0 or 1 use case: no switcher at all. 2+: one tab per use case.
+    if (USE_CASES.length>1){
+      sw.innerHTML = USE_CASES.map((u,i)=>`<button class="uc-tab${i===0?' active':''}" data-uc="${esc(u.id)}">${esc(u.label||u.id)}</button>`).join('');
+      sw.querySelectorAll('.uc-tab').forEach(b=>b.addEventListener('click',()=>switchUC(b.dataset.uc)));
+    } else { sw.style.display='none'; }
+    const sub = document.getElementById('uc-subtitle');
+    if (!USE_CASES.length) sub.style.display='none';
+  }
+  initChrome();
+  if (USE_CASES.length) switchUC(USE_CASES[0].id);
+  else document.getElementById('content').innerHTML = '<div class="error-msg">No use cases configured.</div>';
+
+  // ── Navigation ─────────────────────────────────────────
+  function navigate(view, el){
+    currentView = view;
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    if (el) el.classList.add('active'); else { const m=document.querySelector(`.nav-item[data-view="${view}"]`); if(m) m.classList.add('active'); }
+    const content = document.getElementById('content');
+    content.scrollTop = 0;
+    content.classList.toggle('narrow', view==='overview');
+    const mp = document.getElementById('middle-panel');
+    if (view==='overview') mp.classList.remove('visible');
+    switch(view){
+      case 'overview': renderOverview(content); break;
+      case 'stories':  showPanel('stories'); break;
+      case 'legacy':   showPanel('legacy'); break;
+      case 'target':   showPanel('target'); break;
+      case 'ber':      showPanel('ber'); break;
+    }
+  }
+
+  // ── Middle panel + content per section ──────────────────
+  function showPanel(view){
+    const mp = document.getElementById('middle-panel');
+    const content = document.getElementById('content');
+    let items=[], header='', render=null;
+    if (view==='stories'){
+      header='User Stories'; items=(storiesDoc.stories||[]).map((s,i)=>({num:s.id, name:s.title, preview:stripMd(s.business_intent), target:`story-${i}`}));
+      render=()=>renderStories(content);
+    } else if (view==='legacy'){
+      header='Business Rules'; items=(legacyDoc.business_rules||[]).map((r,i)=>({num:r.id, name:truncate(r.description,60), preview:[r.scope,r.enforcement].filter(nonEmpty).join(' · '), target:`rule-${i}`}));
+      render=()=>renderLegacy(content);
+    } else if (view==='target'){
+      header='Components'; items=(targetDoc.components||[]).map((c,i)=>({num:kindTag(c.kind), name:c.name, preview:c.tagline||stripMd(c.description), target:`comp-${i}`}));
+      render=()=>renderTarget(content);
+    } else if (view==='ber'){
+      header='Classifications'; items=(berDoc.classifications||[]).map((c,i)=>({num:c.id, name:truncate(c.behavior,58), preview:c.class, cls:c.class, target:`ber-${i}`}));
+      render=()=>renderBer(content);
+    }
+    let html = `<div class="middle-panel-header">${esc(header)} <span style="font-weight:400;opacity:0.7">(${items.length})</span></div>`;
+    items.forEach((it,i)=>{
+      const dot = it.cls ? `<span class="mp-class-dot" style="background:${classColor(it.cls)}"></span>` : '';
+      html += `<div class="epic-list-item" id="mp-${i}" onclick="jumpTo('${it.target}','mp-${i}')">
+        <span class="epic-item-num">${esc(it.num)}</span>
+        <div class="epic-item-body"><div class="epic-item-name">${esc(it.name)}</div>
+        <div class="epic-item-preview">${dot}${esc(it.preview)}</div></div></div>`;
+    });
+    mp.innerHTML = html; mp.classList.add('visible');
+    render();
+  }
+
+  function jumpTo(targetId, mpId){
+    const t=document.getElementById(targetId); if(!t) return;
+    const content=document.getElementById('content');
+    content.scrollTo({top:t.offsetTop-16, behavior:'smooth'});
+    if(mpId){ document.querySelectorAll('.epic-list-item').forEach(n=>n.classList.remove('active')); const m=document.getElementById(mpId); if(m) m.classList.add('active'); }
+    flash(t);
+  }
+  function flash(t){ t.style.transition='box-shadow 0.3s'; t.style.boxShadow='0 0 0 2px #000, 0 0 0 5px #FFD83A'; setTimeout(()=>{t.style.boxShadow='';},1400); }
+
+  // ── Cross-link navigation ───────────────────────────────
+  function goStory(id){ const e=storyMap[id]; if(!e) return; navigate('stories'); requestAnimationFrame(()=>jumpTo(`story-${e.idx}`,`mp-${e.idx}`)); }
+  function goRule(id){ const e=ruleMap[id]; if(!e) return; navigate('legacy'); requestAnimationFrame(()=>{ const tid = e.kind==='pt' ? `pt-${id}` : `rule-${e.idx}`; jumpTo(tid, e.kind==='pt'?null:`mp-${e.idx}`); }); }
+  function goComp(id){ const e=compMap[id]; if(!e) return; navigate('target'); requestAnimationFrame(()=>jumpTo(`comp-${e.idx}`,`mp-${e.idx}`)); }
+  function goBer(id){ const e=berMap[id]; if(!e) return; navigate('ber'); requestAnimationFrame(()=>jumpTo(`ber-${e.idx}`,`mp-${e.idx}`)); }
+
+  // ── Chip builders ───────────────────────────────────────
+  function storyChip(id){ const ok=!!storyMap[id]; const t=ok?` — ${esc(storyMap[id].title)}`:''; return ok?`<a class="xlink" onclick="goStory('${id}');return false;" href="#"><span class="chip chip-story clickable" title="${esc(id)}${t}">${esc(id)}</span></a>`:`<span class="chip chip-story">${esc(id)}</span>`; }
+  function ruleChip(id){ const ok=!!ruleMap[id]; const t=ok?` — ${esc(ruleMap[id].desc)}`:''; return ok?`<a class="xlink" onclick="goRule('${id}');return false;" href="#"><span class="chip chip-rule clickable" title="${esc(id)}${t}">${esc(id)}</span></a>`:`<span class="chip chip-rule">${esc(id)}</span>`; }
+  function compChip(id){ const ok=!!compMap[id]; const label= ok?compMap[id].name:id; return ok?`<a class="xlink" onclick="goComp('${id}');return false;" href="#"><span class="chip chip-comp clickable" title="${esc(label)}">${esc(label)}</span></a>`:`<span class="chip chip-comp">${esc(id)}</span>`; }
+  function berChip(id){ const ok=!!berMap[id]; const t=ok?` — ${esc(berMap[id].behavior)} (${esc(berMap[id].class)})`:''; return ok?`<a class="xlink" onclick="goBer('${id}');return false;" href="#"><span class="chip chip-ber clickable" title="${esc(id)}${t}">${esc(id)}</span></a>`:`<span class="chip chip-ber">${esc(id)}</span>`; }
+  function ticketChip(id){ return `<span class="chip chip-ticket">${esc(id)}</span>`; }
+
+  function chipBlock(label, ids, builder){ if(!ids||!ids.length) return ''; return `<div class="story-section-label">${esc(label)}</div><div class="chip-row">${ids.map(builder).join('')}</div>`; }
+
+  // ── Generic section helpers (skip-when-empty) ───────────
+  function cellText(v){
+    if (v===undefined || v===null) return '';
+    if (Array.isArray(v)) return v.map(cellText).join(', ');
+    if (typeof v==='object') return JSON.stringify(v);
+    return String(v);
+  }
+  // cols: [{h:'Header', f:row=>cellHtml}]; returns '' when there are no rows.
+  function gridTable(cols, rows){
+    if (!has(rows)) return '';
+    return `<table class="grid"><thead><tr>${cols.map(c=>`<th>${esc(c.h)}</th>`).join('')}</tr></thead><tbody>
+      ${rows.map(r=>`<tr>${cols.map(c=>`<td${c.cls?` class="${c.cls}"`:''}>${c.f(r)}</td>`).join('')}</tr>`).join('')}
+      </tbody></table>`;
+  }
+  // Card with a label, a table, and an optional note. Skipped entirely when there are no rows.
+  function tableCard(title, cols, rows, note, noteCls){
+    if (!has(rows)) return '';
+    const cs = cols.filter(c=>!c.optional || rows.some(r=>nonEmpty(r[c.key])));
+    return `<div class="card"><div class="story-section-label" style="margin-top:0">${esc(title)}</div>${gridTable(cs, rows)}${nonEmpty(note)?`<div class="callout ${noteCls||'callout-info'}" style="margin-top:12px">${esc(note)}</div>`:''}</div>`;
+  }
+  function plain(k, o){ o=o||{}; return Object.assign({h:o.h||k, key:k, f:r=>esc(r[k]), optional:!!o.optional, cls:o.cls}, o.f?{f:o.f}:{}); }
+  function monoStrong(k){ return r=>`<span class="mono" style="font-weight:700">${esc(r[k])}</span>`; }
+  // Payload-supplied extra tables: extra_sections:[{title, note, columns:[...], rows:[{col:value}]}]
+  function renderExtraSections(d){
+    let html='';
+    (Array.isArray(d.extra_sections)?d.extra_sections:[]).forEach(sec=>{
+      if (!sec || !has(sec.rows)) return;
+      let columns = has(sec.columns) ? sec.columns : Object.keys(sec.rows[0]||{});
+      if (!columns.length) return;
+      const cols = columns.map(c=>({h:String(c), f:r=>esc(cellText(r && r[c]))}));
+      html += `<div class="card"><div class="story-section-label" style="margin-top:0">${esc(sec.title||'')}</div>${gridTable(cols, sec.rows)}${nonEmpty(sec.note)?`<div class="callout callout-info" style="margin-top:12px">${esc(sec.note)}</div>`:''}</div>`;
+    });
+    return html;
+  }
+  function sectionTitle(d, key, dflt){ return d[key+'_title'] || dflt; }
+
+  // ── OVERVIEW ────────────────────────────────────────────
+  function renderOverview(c){
+    const d=storiesDoc;
+    const u = ucById(currentUC) || {};
+    let html = `<h2 class="section-heading">${esc(d.use_case||u.label||currentUC||CONFIG.report_title||'')}</h2>`;
+    if (d.subtitle) html += `<div class="section-sub">${esc(d.subtitle)}</div>`;
+    if (has(d.stats)) html += `<div class="stats">${d.stats.map(s=>`<div class="stat"><div class="v">${esc(s.value)}</div><div class="l">${esc(s.label)}</div><div class="d">${esc(s.detail)}</div></div>`).join('')}</div>`;
+    if (d.executive_overview) html += `<div class="card"><div class="markdown-body">${mdToHtml(d.executive_overview)}</div></div>`;
+    if (d.how_to_read) html += `<div class="callout callout-info"><strong>How to read this viewer.</strong> ${esc(d.how_to_read)}</div>`;
+    // mini legend of the four node types
+    html += `<div class="card"><div class="story-section-label" style="margin-top:0">The four node types</div>
+      <table class="grid"><tbody>
+      <tr><td style="width:1%"><span class="chip chip-story">US-1.x</span></td><td><b>User Stories</b> — the spine. Business intent + the legacy rules each story ports.</td></tr>
+      <tr><td><span class="chip chip-rule">BR-nn</span></td><td><b>Legacy Behavior</b> — what the legacy system actually does, source-verified.</td></tr>
+      <tr><td><span class="chip chip-comp">Component</span></td><td><b>Target Design</b> — the target components that implement each behavior.</td></tr>
+      <tr><td><span class="chip chip-ber">BER-nn</span></td><td><b>Behavioral Equivalence</b> — the verdict: Preserved / Modified / Discarded.</td></tr>
+      </tbody></table></div>`;
+    c.innerHTML = html;
+  }
+
+  // ── STORIES ─────────────────────────────────────────────
+  function renderStories(c){
+    const list=storiesDoc.stories||[];
+    let html = `<h2 class="section-heading">User Stories <span class="count">(${list.length})</span>${srcChip(F.stories)}</h2>`;
+    if (storiesDoc.how_to_read) html += `<div class="section-sub">${esc(storiesDoc.how_to_read)}</div>`;
+    list.forEach((s,i)=>{
+      html += `<div class="card" id="story-${i}">`;
+      html += `<div class="badges"><span class="badge-id">${esc(s.id)}</span>${s.wave?`<span class="pill pill-wave">${esc(s.wave)}</span>`:''}</div>`;
+      html += `<div class="story-title">${esc(s.title)}${s.subtitle?` <span style="color:#8A5A00;font-size:13px;font-weight:600">— ${esc(s.subtitle)}</span>`:''}</div>`;
+      if (s.owner) html += `<div class="kv" style="margin:6px 0 2px"><b>Owner:</b> ${esc(s.owner)}</div>`;
+      if (s.narrative) html += `<div class="narrative">${esc(s.narrative)}</div>`;
+      if (s.business_intent) html += `<div style="font-size:13.5px;color:#495057;line-height:1.65;margin-top:10px">${esc(s.business_intent)}</div>`;
+
+      html += chipBlock('Legacy rules ported', s.legacy_rules, ruleChip);
+      html += chipBlock('Target components', s.target_components, compChip);
+      html += chipBlock('Equivalence verdicts', s.ber, berChip);
+      html += chipBlock('Build tickets', s.tickets, ticketChip);
+
+      if (s.business_rules && s.business_rules.length){
+        html += `<div class="story-section-label">Business rules this story owns</div>`;
+        html += `<table class="grid"><thead><tr><th>BR</th><th>Rule</th><th>Anchor</th><th>Stance</th></tr></thead><tbody>`;
+        for (const r of s.business_rules){
+          const brCell = ruleMap[r.br] ? ruleChip(r.br) : `<span class="chip chip-rule">${esc(r.br)}</span>`;
+          html += `<tr><td>${brCell}</td><td>${esc(r.rule)}${r.note?`<div style="color:#868e96;font-size:11.5px;margin-top:3px">${esc(r.note)}</div>`:''}</td><td class="mono">${esc(r.legacy_anchor||'')}</td><td><span style="font-weight:600;color:#6B5300;font-size:12px">${esc(r.stance)}</span></td></tr>`;
+        }
+        html += `</tbody></table>`;
+      }
+
+      if (s.acceptance_criteria && s.acceptance_criteria.length){
+        html += `<div class="story-section-label">Acceptance criteria</div><ul class="business-rules">${s.acceptance_criteria.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`;
+      }
+      if (s.parity_stance && s.parity_stance.length){
+        html += `<div class="story-section-label">Parity stance</div>`;
+        for (const p of s.parity_stance) html += `<div class="stance"><span class="stance-kind">${esc(p.kind)}:</span> <span class="stance-text">${esc(p.text)}</span></div>`;
+      }
+      if (s.open_decisions && s.open_decisions.length){
+        html += `<div class="story-section-label">Open decisions / risks</div><ul class="business-rules">${s.open_decisions.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`;
+      }
+      if (s.provenance && s.provenance.length){
+        html += `<div class="story-section-label">Provenance</div><ul class="business-rules" style="opacity:0.85">${s.provenance.map(p=>`<li class="mono" style="font-size:11px">${esc(p)}</li>`).join('')}</ul>`;
+      }
+      html += `</div>`;
+    });
+    c.innerHTML = html;
+  }
+
+  // ── LEGACY ──────────────────────────────────────────────
+  function renderLegacy(c){
+    const d=legacyDoc;
+    let html = `<h2 class="section-heading">${esc(d.program||d.title||'Legacy behavior')}${(d.program&&d.title)?` <span class="count">— ${esc(d.title)}</span>`:''}${srcChip(F.legacy)}</h2>`;
+    const sub = [d.load_module?`Load module ${esc(d.load_module)}`:'', d.subtitle?esc(d.subtitle):''].filter(Boolean).join(' · ');
+    if (sub) html += `<div class="section-sub">${sub}</div>`;
+    if (d.overview) html += `<div class="card"><div class="markdown-body">${mdToHtml(d.overview)}</div></div>`;
+
+    // identity
+    if (has(d.identity)){
+      html += `<div class="card"><div class="story-section-label" style="margin-top:0">Identity</div><table class="grid"><tbody>`;
+      for (const r of d.identity) html += `<tr><td style="width:1%;white-space:nowrap"><b>${esc(r.property)}</b></td><td>${esc(r.value)}${r.confidence?`<div class="mono" style="margin-top:2px">${esc(r.confidence)}</div>`:''}</td></tr>`;
+      html += `</tbody></table></div>`;
+    }
+
+    // programs / modules
+    html += tableCard(sectionTitle(d,'programs','Programs / modules'), [
+      plain('program',{h:'Program',f:monoStrong('program')}),
+      plain('load_module',{h:'Load module',optional:true,cls:'mono'}),
+      plain('role',{h:'Role'}),
+      plain('mq',{h:'Messaging',optional:true}),
+      plain('writes',{h:'Writes',optional:true}),
+      plain('calls',{h:'Calls',optional:true}),
+      plain('side',{h:'Side effects',optional:true})
+    ], d.programs, d.programs_note);
+
+    // business rules — the core, each linked to owning story + BER
+    if (has(d.business_rules)){
+      html += `<div class="card"><div class="story-section-label" style="margin-top:0">Business rules <span style="font-weight:400;opacity:0.7">(${d.business_rules.length})</span></div>`;
+      d.business_rules.forEach((r,i)=>{
+        const meta = [];
+        if (r.enforcement) meta.push(`<b>Enforced at</b> <span class="mono">${esc(r.enforcement)}</span>`);
+        if (r.scope) meta.push(`<b>Scope</b> ${esc(r.scope)}`);
+        const lines = [];
+        if (meta.length) lines.push(meta.join(' · '));
+        if (r.violation) lines.push(`<b>On violation:</b> ${esc(r.violation)}`);
+        if (r.confidence) lines.push(`<span class="mono" style="color:#868e96">${esc(r.confidence)}</span>`);
+        const chips = (r.owned_by_story ? String(r.owned_by_story).split(' + ').map(x=>storyChip(x.trim())).join('') : '') + (r.ber||[]).map(berChip).join('');
+        html += `<div id="rule-${i}" style="padding:12px 0;border-bottom:1px solid #f1f3f5">
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+          <span class="chip chip-rule" style="font-weight:700">${esc(r.id)}</span>
+          <span style="font-weight:600;color:#1A1A1A;flex:1;min-width:200px">${esc(r.description)}</span>
+        </div>
+        ${r.mechanism?`<div style="font-size:12.5px;color:#6c757d;margin-top:5px;line-height:1.5"><b style="color:#868e96;font-weight:600">How it's detected:</b> ${esc(r.mechanism)}</div>`:''}
+        ${lines.length?`<div style="font-size:12.5px;color:#495057;margin-top:6px;line-height:1.55">${lines.join('<br/>')}</div>`:''}
+        ${chips?`<div class="chip-row" style="margin-top:7px">${chips}</div>`:''}
+      </div>`;
+      });
+      html += `</div>`;
+    }
+
+    // optional domain tables (each skipped when absent/empty; headings overridable via <key>_title)
+    html += tableCard(sectionTitle(d,'message_types','Message types'), [
+      plain('type',{h:'Type',f:monoStrong('type')}), plain('literal',{h:'Literal',optional:true,cls:'mono'}), plain('meaning',{h:'Meaning'})
+    ], d.message_types, d.message_types_note);
+    html += tableCard(sectionTitle(d,'disposition_codes','Disposition codes'), [
+      plain('code',{h:'Code',f:monoStrong('code')}), plain('meaning',{h:'Meaning'}), plain('handling',{h:'Handling',optional:true}), plain('anchor',{h:'Anchor',optional:true,cls:'mono'})
+    ], d.disposition_codes, d.disposition_codes_note);
+    html += tableCard(sectionTitle(d,'wka_contract','Contract flags'), [
+      plain('flag',{h:'Flag',f:monoStrong('flag')}), plain('db_effect',{h:'Data effect'}), plain('publish_effect',{h:'Publish effect',optional:true})
+    ], d.wka_contract, d.wka_contract_note);
+    html += tableCard(sectionTitle(d,'trigger_estate','Triggers'), [
+      plain('writer',{h:'Writer',f:monoStrong('writer')}), plain('type',{h:'Type',optional:true}), plain('role',{h:'Role'}), plain('anchor',{h:'Anchor',optional:true,cls:'mono'})
+    ], d.trigger_estate, d.trigger_estate_note);
+
+    // flow traces
+    if (has(d.flow_traces)){
+      d.flow_traces.forEach(ft=>{
+        if (!ft || !nonEmpty(ft.trace)) return;
+        html += `<div class="card"><div class="story-section-label" style="margin-top:0">Flow trace${ft.program?` — ${esc(ft.program)}`:''}</div><pre class="flow">${esc(ft.trace)}</pre></div>`;
+      });
+    }
+
+    // parity traps
+    if (has(d.parity_traps)){
+      html += `<div class="card"><div class="story-section-label" style="margin-top:0">Parity traps &amp; anti-patterns</div>`;
+      d.parity_traps.forEach(l=>{
+        html += `<div id="pt-${l.id}" style="padding:9px 0;border-bottom:1px solid #f1f3f5">
+        <span class="chip chip-rule" style="font-weight:700">${esc(l.id)}</span> <b style="font-size:13px">${esc(l.parity_trap)}</b>
+        ${l.note?`<div style="font-size:12.5px;color:#495057;margin-top:4px;line-height:1.5">${esc(l.note)}</div>`:''}
+        ${(l.owned_by_story||has(l.ber))?`<div class="chip-row" style="margin-top:6px">${l.owned_by_story?storyChip(l.owned_by_story):''}${(l.ber||[]).map(berChip).join('')}</div>`:''}
+      </div>`;
+      });
+      html += `</div>`;
+    }
+
+    // commons
+    if (has(d.commons)){
+      html += `<div class="card"><div class="story-section-label" style="margin-top:0">${esc(sectionTitle(d,'commons','Shared components'))}</div>`;
+      d.commons.forEach(m=>{ html += `<div style="padding:8px 0;border-bottom:1px solid #f1f3f5"><b>${esc(m.name)}</b>${m.role?` — <span style="color:#6c757d">${esc(m.role)}</span>`:''}${m.detail?`<div style="font-size:12.5px;color:#495057;margin-top:4px;line-height:1.5">${esc(m.detail)}</div>`:''}</div>`; });
+      if (nonEmpty(d.commons_note)) html += `<div class="callout callout-info" style="margin-top:12px">${esc(d.commons_note)}</div>`;
+      html += `</div>`;
+    }
+
+    // payload-supplied extra tables
+    html += renderExtraSections(d);
+
+    // open questions
+    if (has(d.open_questions)) html += `<div class="card"><div class="story-section-label" style="margin-top:0">Open SME questions</div><ul class="business-rules">${d.open_questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`;
+
+    c.innerHTML = html;
+  }
+
+  // ── TARGET ──────────────────────────────────────────────
+  function renderTarget(c){
+    const d=targetDoc;
+    let html = `<h2 class="section-heading">${esc(d.module||d.title||'Target design')} <span class="count">(${(d.components||[]).length} components)</span>${srcChip(F.target)}</h2>`;
+    if (d.subtitle) html += `<div class="section-sub">${esc(d.subtitle)}</div>`;
+    if (d.overview) html += `<div class="card"><div class="markdown-body">${mdToHtml(d.overview)}</div></div>`;
+
+    // architecture
+    const a=d.architecture||{};
+    const archRows = [['Style',a.style],['Messaging',a.messaging],['Persistence',a.persistence],['Deployment',a.deployment]].filter(r=>nonEmpty(r[1]));
+    if (archRows.length || has(a.patterns)){
+      html += `<div class="card"><div class="story-section-label" style="margin-top:0">Architecture</div>
+      ${archRows.map((r,i)=>`<div class="kv"${i?' style="margin-top:6px"':''}><b>${r[0]}:</b> ${esc(r[1])}</div>`).join('')}
+      ${has(a.patterns)?`<div class="story-section-label">Patterns observed</div><ul class="resp-list">${a.patterns.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}</div>`;
+    }
+
+    // error vocabulary (optional; the use-case column appears only when any row has uc1_use)
+    html += tableCard(sectionTitle(d,'error_vocabulary','Error vocabulary — the parity hinge'), [
+      plain('exception',{h:'Exception',f:r=>`<span class="mono" style="color:#2F5F8A;font-weight:600">${esc(r.exception)}</span>`}),
+      plain('intent',{h:'Intent'}),
+      plain('uc1_use',{h:'Use in this use case',optional:true})
+    ], d.error_vocabulary, d.error_note, 'callout-warn');
+
+    // components
+    (d.components||[]).forEach((comp,i)=>{
+      html += `<div class="card" id="comp-${i}">`;
+      html += `<div class="badges"><span class="component-name">${esc(comp.name)}</span><span class="pill ${kindPill(comp.kind)}">${esc(kindLabel(comp.kind))}</span></div>`;
+      const tl = [comp.layer, comp.tagline].filter(nonEmpty).map(esc).join(' — ');
+      if (tl) html += `<div class="tagline">${tl}</div>`;
+      if (comp.description) html += `<div class="component-desc">${esc(comp.description)}</div>`;
+      if (comp.responsibilities && comp.responsibilities.length) html += `<div class="story-section-label">Responsibilities</div><ul class="resp-list">${comp.responsibilities.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
+      html += chipBlock('Implements stories', comp.stories, storyChip);
+      html += chipBlock('Ports legacy rules', comp.legacy_rules, ruleChip);
+      html += chipBlock('Equivalence verdicts', comp.ber, berChip);
+      if (comp.source_refs && comp.source_refs.length) html += `<div class="story-section-label">Source references</div><div class="chip-row">${comp.source_refs.map(r=>`<span class="chip mono">${esc(r)}</span>`).join('')}</div>`;
+      html += `</div>`;
+    });
+
+    // messaging (optional)
+    html += tableCard(sectionTitle(d,'messaging','Events & messaging'), [
+      plain('direction',{h:'Direction',cls:'mono'}), plain('queue',{h:'Queue'}), plain('payload',{h:'Payload'}),
+      {h:'Peer', key:'consumer', f:m=>esc(m.consumer||m.producer||'')}
+    ], d.messaging, d.messaging_note);
+
+    // payload-supplied extra tables
+    html += renderExtraSections(d);
+
+    // conventions to decide
+    if (has(d.conventions_to_decide)) html += `<div class="card"><div class="story-section-label" style="margin-top:0">Conventions still to decide (gate-worthy)</div><ul class="business-rules">${d.conventions_to_decide.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+
+    c.innerHTML = html;
+  }
+
+  // ── BER ─────────────────────────────────────────────────
+  function renderBer(c){
+    const d=berDoc;
+    let html = `<h2 class="section-heading">${esc(d.title||'Behavioral Equivalence Report')} <span class="count">(${(d.classifications||[]).length})</span>${srcChip(F.ber)}</h2>`;
+    const sub = [d.subtitle?esc(d.subtitle):'', d.status?`<b>${esc(d.status)}</b>`:''].filter(Boolean).join(' · ');
+    if (sub) html += `<div class="section-sub">${sub}</div>`;
+    // summary bar
+    if (has(d.summary_counts)) html += `<div class="summary-bar">${d.summary_counts.map(s=>`<div class="summary-seg" style="background:${classBg(s.class)}"><div class="n" style="color:${classColor(s.class)}">${esc(s.count)}</div><div class="k" style="color:${classColor(s.class)}">${esc(s.class)}</div></div>`).join('')}</div>`;
+    if (d.overview) html += `<div class="card"><div class="markdown-body">${mdToHtml(d.overview)}</div></div>`;
+    if (d.residual_sme_check) html += `<div class="callout callout-warn">${esc(d.residual_sme_check)}</div>`;
+
+    (d.classifications||[]).forEach((x,i)=>{
+      html += `<div class="card" id="ber-${i}">`;
+      html += `<div class="badges"><span class="chip chip-ber" style="font-weight:700">${esc(x.id)}</span><span class="cbadge ${classCss(x.class)}">${esc(x.class)}</span>${x.modifier?`<span class="pill pill-meta">${esc(x.modifier)}</span>`:''}</div>`;
+      html += `<div class="story-title" style="font-size:15px;margin-top:8px">${esc(x.behavior)}</div>`;
+      if (x.detail) html += `<div class="component-desc" style="margin-top:8px">${esc(x.detail)}</div>`;
+      html += `<table class="grid" style="margin-top:4px"><tbody>
+        <tr><td style="width:1%;white-space:nowrap"><b>Story</b></td><td>${x.story?storyChip(x.story):'—'}</td></tr>
+        <tr><td><b>Legacy rule(s)</b></td><td><div class="chip-row" style="margin-top:0">${(x.legacy_rules||[]).map(ruleChip).join('')||'—'}</div></td></tr>
+        <tr><td><b>Target</b></td><td>${x.target_component?compChip(x.target_component):'—'}</td></tr>
+        <tr><td><b>Proven by</b></td><td><span class="mono" style="color:#1F6E43">${esc(x.proven_by||'—')}</span></td></tr>
+      </tbody></table>`;
+      html += `</div>`;
+    });
+
+    if (d.bottom_line) html += `<div class="callout callout-info"><strong>Bottom line.</strong> ${esc(d.bottom_line)}</div>`;
+    c.innerHTML = html;
+  }
+
+  // ── Utilities ───────────────────────────────────────────
+  function srcChip(f){ return `<span class="source-chip" title="${esc(f)}"><span class="source-icon">{ }</span>${esc(f)}</span>`; }
+  function esc(s){ if(s===0) return '0'; if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function stripMd(s){ return (s||'').replace(/[*_`#>]/g,'').replace(/\s+/g,' ').trim(); }
+  function truncate(s,n){ s=stripMd(s); return s.length>n? s.slice(0,n).trimEnd()+'…' : s; }
+  function classColor(k){ k=(k||'').toLowerCase(); return k==='preserved'?'#1F6E43':k==='modified'?'#8A5A00':k==='discarded'?'#555555':'#B32D3E'; }
+  function classBg(k){ k=(k||'').toLowerCase(); return k==='preserved'?'#E3F7E9':k==='modified'?'#FFF0D1':k==='discarded'?'#EFEFEF':'#FDE6E9'; }
+  function classCss(k){ k=(k||'').toLowerCase(); return k==='preserved'?'c-preserved':k==='modified'?'c-modified':k==='discarded'?'c-discarded':'c-missing'; }
+  function kindTag(k){ return k==='new-build'?'NEW':k==='reference-exemplar'?'REF':k==='reference-antipattern'?'⚠REF':'•'; }
+  function kindLabel(k){ return k==='new-build'?'New build':k==='reference-exemplar'?'Reference exemplar':k==='reference-antipattern'?'Reference anti-pattern':k; }
+  function kindPill(k){ return k==='new-build'?'pill-wave':k==='reference-antipattern'?'pill-crit':'pill-meta'; }
+</script>
+</body>
+</html>

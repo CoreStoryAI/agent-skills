@@ -2,6 +2,11 @@
 
 ## 1.0.0 — unreleased
 
+- Add `traceability-report` to `corestory-local`: builds a Master Traceability Report for one
+  capability — user stories, legacy business rules verified against source with file:line anchors,
+  target components, and a behavioral equivalence classification per rule that may only claim
+  TEST-PROVEN when a named test passed — plus an audit trail of every CoreStory call. Ships the
+  report viewer, a payload shape and validator, and the report and audit-trail builders.
 - Publish 19 Agent Skills drawn from CoreStory's 18 public playbooks: 16 lifted from playbook skill
   blocks, 2 hand-authored, 1 copied from the published skill reference.
 - Fold the Spec Kit companion content into `spec-driven-development` as a `.specify/`-gated section,
