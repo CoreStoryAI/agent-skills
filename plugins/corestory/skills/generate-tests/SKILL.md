@@ -27,7 +27,7 @@ Execute all six phases in order. Do not skip phases.
 1. Call `list_projects` to find the target project
 2. Call `list_conversations` — check for prior Business Rules Extraction
    or Test Generation conversations
-3. Call `create_conversation` with title "Test Generation — <scope>"
+3. Call `create_conversation` with title `"Test Generation — <scope>"`
 4. Confirm scope with user (single module, domain, or full system)
 
 Report: scope, conversation ID, any prior work found.
@@ -97,7 +97,7 @@ After each batch, run the full test suite — no regressions allowed.
 2. Ensure tests are in correct directories with correct naming
 3. If the user requested a commit, commit with a structured message (specification source, test count,
    coverage summary); otherwise leave the verified tests uncommitted and report them
-4. Rename conversation → "RESOLVED — Test Generation — <scope>"
+4. Rename conversation → `"RESOLVED — Test Generation — <scope>"`
 
 ## Key Principles
 - Specification before Code — always

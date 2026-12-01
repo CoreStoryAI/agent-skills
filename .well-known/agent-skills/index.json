@@ -23,7 +23,7 @@
       "type": "skill-md",
       "description": "Extract, document, and source-verify business rules with CoreStory. Use for business-logic inventories, validation and authorization rules, state transitions, invariants, acceptance-criteria mapping, or implicit-rule discovery.",
       "url": "https://raw.githubusercontent.com/corestoryai/agent-skills/main/plugins/corestory/skills/business-rules-extraction/SKILL.md",
-      "digest": "sha256:be889c29568981e94ba9af73639e72402282a474b841441b462e54fbb4d7625b"
+      "digest": "sha256:d245b1e474e11b8e595e8223843d463bc8d7d8ba94c58043eefa19ced96983fb"
     },
     {
       "name": "code-modernization",
@@ -79,7 +79,7 @@
       "type": "skill-md",
       "description": "Generate end-to-end tests for critical user journeys using CoreStory acceptance criteria and code intelligence. Use for journey, browser, API-to-database, or cross-service E2E coverage.",
       "url": "https://raw.githubusercontent.com/corestoryai/agent-skills/main/plugins/corestory/skills/generate-e2e-tests/SKILL.md",
-      "digest": "sha256:51c3121e2eb85fb01c733a580affd1080ae7ce74dc61ed8617f31faac431c267"
+      "digest": "sha256:e536ec6d213a9d38cb8392b65a447a61d9096ac512e8f4ec3cccef3bd66eec65"
     },
     {
       "name": "generate-tests",
@@ -87,7 +87,7 @@
       "type": "skill-md",
       "description": "Generate unit or integration behavioral tests from CoreStory specifications. Use for business-rule, validation, authorization, state-transition, invariant, or calculation coverage; not for full user-journey E2E tests.",
       "url": "https://raw.githubusercontent.com/corestoryai/agent-skills/main/plugins/corestory/skills/generate-tests/SKILL.md",
-      "digest": "sha256:f77ec6c80aae87cbd074b1d8156b05756eb9110c3fd608e42d93a18e66ec60d7"
+      "digest": "sha256:a281b446ce79f56139b6bae4d6ad29f006c64c46739490edd1316cbe5400fc97"
     },
     {
       "name": "implement-feature",

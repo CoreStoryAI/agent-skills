@@ -12,7 +12,7 @@ When the user asks to extract or document business rules, follow this workflow:
 
 ## Phase 1: Setup
 1. Call `list_projects` to find the target project
-2. Call `create_conversation` with title "Business Rules Extraction — <scope>"
+2. Call `create_conversation` with title `"Business Rules Extraction — <scope>"`
 3. Confirm extraction scope with the user (single module, domain, or full system)
 
 ## Phase 2: Architectural Survey
@@ -127,7 +127,7 @@ Include Appendix A (Declared But Not Enforced) and Appendix B
 (Flow-Trace Evidence).
 
 ## Phase 6: Capture
-Rename conversation with "RESOLVED — Business Rules Extraction — <scope>"
+Rename conversation with `"RESOLVED — Business Rules Extraction — <scope>"`
 
 Key principle: specific queries beat broad queries. Always name the exact
 module, entity, or workflow you're asking about.
