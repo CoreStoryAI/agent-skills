@@ -27,7 +27,7 @@ Execute all six phases in order. Do not skip phases.
 
 1. Call `list_projects` to find the target project
 2. Call `list_conversations` — check for prior work
-3. Call `create_conversation` with title "E2E Test Generation — <scope>"
+3. Call `create_conversation` with title `"E2E Test Generation — <scope>"`
 4. Confirm scope with user (single journey, journey cluster, or core journeys)
 
 ### PHASE 2: Journey Extraction (Journey Expert)
@@ -76,7 +76,7 @@ Use condition-based waits, not fixed delays. Isolate test data.
 1. Report coverage against journey inventory
 2. Ensure tests are in correct directories with correct naming
 3. If the user requested a commit, commit with a structured message; otherwise leave the verified tests uncommitted
-4. Rename conversation → "RESOLVED — E2E Test Generation — <scope>"
+4. Rename conversation → `"RESOLVED — E2E Test Generation — <scope>"`
 
 ## Key Principles
 - Specification before Code — always
