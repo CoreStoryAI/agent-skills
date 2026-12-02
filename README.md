@@ -28,7 +28,7 @@ claude plugin install corestory-local@corestory
 
 The plugin starts `corestory mcp` in the folder Claude Code is working in, which serves that repository (a subfolder also works).
 Install the `corestory` command-line tool from [get.corestory.ai](https://get.corestory.ai/) and run `corestory setup` once first.
-It includes `using-corestory`, `bug-resolver`, `implement-feature`, `business-rules-extraction`, `generate-tests`, `corestory-ask`, `generate-e2e-tests`, `spec-driven-development`, `spec-driven-test-generation`, `using-corestory-with-jira` and `constraint-tickets`.
+It includes `using-corestory`, `bug-resolver`, `implement-feature`, `business-rules-extraction`, `generate-tests`, `corestory-ask`, `generate-e2e-tests`, `spec-driven-development`, `spec-driven-test-generation`, `using-corestory-with-jira`, `constraint-tickets` and `traceability-report`.
 
 The plugin also ships a `SessionStart` hook (`plugins/corestory-local/hooks/hooks.json`) that adds one line to the agent's context pointing it to the CoreStory skills for code changes and codebase questions. Agents use the skills far more reliably when pointed to them than when left to discover them. Where the plugin hook is not available (other agents, or skills copied in by hand), put the same line in `CLAUDE.md` or `AGENTS.md`:
 
@@ -114,6 +114,7 @@ Skill layouts, manifests, and MCP capabilities differ across agents. A skills-on
 - `behavioral-verification` — legacy-to-target equivalence verification
 - `vibe-modernization` — source-grounded legacy-to-target migration arc
 - `vibe-conformance-audit` — independent anti-circular completeness audit
+- `traceability-report` — Master Traceability Report: stories, source-verified rules with file:line anchors, target components and test-backed equivalence, as standalone HTML plus an audit trail of every CoreStory call (`corestory-local` only)
 
 ### Technical diligence
 

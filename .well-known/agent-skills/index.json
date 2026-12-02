@@ -306,6 +306,14 @@
       "digest": "sha256:1fd5078b30d22b571361cdce960c1692a12e038bfa06f5525324b718db5c9f6b"
     },
     {
+      "name": "traceability-report",
+      "plugin": "corestory-local",
+      "type": "skill-md",
+      "description": "Build a Master Traceability Report for one capability of a codebase CoreStory has ingested: user stories, source-verified legacy business rules with file:line anchors, target components, and a behavioral equivalence classification per rule backed by named tests, rendered as one standalone HTML report plus an audit trail of every CoreStory call. Use when asked for a traceability report, a modernization spec that ties rules to code, stories to rules, or an equivalence report for a forward-engineered component.",
+      "url": "https://raw.githubusercontent.com/corestoryai/agent-skills/main/plugins/corestory-local/skills/traceability-report/SKILL.md",
+      "digest": "sha256:d4fc49aaea7ca12445f705d906c15e3cd7206040992810d481e7bfe6be319542"
+    },
+    {
       "name": "using-corestory",
       "plugin": "corestory-local",
       "type": "skill-md",

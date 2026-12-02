@@ -1,0 +1,251 @@
+{
+ "stories": {
+  "use_case": "<str>",
+  "subtitle": "<str>",
+  "executive_overview": "<str>",
+  "stats": [
+   {
+    "label": "<str>",
+    "value": "<str>",
+    "detail": "<str>"
+   }
+  ],
+  "how_to_read": "<str>",
+  "stories": [
+   {
+    "id": "<str>",
+    "title": "<str>",
+    "wave": "<str>",
+    "owner": "<str>",
+    "legacy_rules": [],
+    "ber": [],
+    "target_components": [
+     "<str>"
+    ],
+    "tickets": [
+     "<str>"
+    ],
+    "business_intent": "<str>",
+    "narrative": "<str>",
+    "scope_in": "<str>",
+    "scope_out": "<str>",
+    "business_rules": [
+     {
+      "br": "<str>",
+      "rule": "<str>",
+      "legacy_anchor": "<str>",
+      "stance": "<str>",
+      "note": "<str>"
+     }
+    ],
+    "acceptance_criteria": [
+     "<str>"
+    ],
+    "parity_stance": [
+     {
+      "kind": "<str>",
+      "text": "<str>"
+     }
+    ],
+    "open_decisions": [
+     "<str>"
+    ],
+    "provenance": [
+     "<str>"
+    ],
+    "subtitle": "<str>"
+   }
+  ]
+ },
+ "legacy": {
+  "program": "<str>",
+  "load_module": "<str>",
+  "title": "<str>",
+  "subtitle": "<str>",
+  "overview": "<str>",
+  "identity": [
+   {
+    "property": "<str>",
+    "value": "<str>",
+    "confidence": "<str>"
+   }
+  ],
+  "programs": [
+   {
+    "program": "<str>",
+    "load_module": "<str>",
+    "role": "<str>",
+    "mq": "<str>",
+    "writes": "<str>",
+    "calls": "<str>",
+    "side": "<str>"
+   }
+  ],
+  "message_types": [
+   {
+    "type": "<str>",
+    "literal": "<str>",
+    "meaning": "<str>"
+   }
+  ],
+  "message_types_note": "<str>",
+  "disposition_codes": [
+   {
+    "code": "<str>",
+    "meaning": "<str>",
+    "handling": "<str>",
+    "anchor": "<str>"
+   }
+  ],
+  "disposition_codes_note": "<str>",
+  "wka_contract": [
+   {
+    "flag": "<str>",
+    "db_effect": "<str>",
+    "publish_effect": "<str>"
+   }
+  ],
+  "wka_contract_note": "<str>",
+  "trigger_estate": [
+   {
+    "writer": "<str>",
+    "type": "<str>",
+    "role": "<str>",
+    "anchor": "<str>"
+   }
+  ],
+  "trigger_estate_note": "<str>",
+  "business_rules": [
+   {
+    "id": "<str>",
+    "description": "<str>",
+    "enforcement": "<str>",
+    "violation": "<str>",
+    "scope": "<str>",
+    "confidence": "<str>",
+    "mechanism": "<str>",
+    "owned_by_story": "<str>",
+    "ber": [
+     "<str>"
+    ]
+   }
+  ],
+  "flow_traces": [
+   {
+    "program": "<str>",
+    "trace": "<str>"
+   }
+  ],
+  "parity_traps": [
+   {
+    "id": "<str>",
+    "parity_trap": "<str>",
+    "note": "<str>",
+    "owned_by_story": "<str>",
+    "ber": [
+     "<str>"
+    ]
+   }
+  ],
+  "commons": [
+   {
+    "name": "<str>",
+    "role": "<str>",
+    "detail": "<str>"
+   }
+  ],
+  "open_questions": [
+   "<str>"
+  ]
+ },
+ "target": {
+  "module": "<str>",
+  "title": "<str>",
+  "subtitle": "<str>",
+  "overview": "<str>",
+  "architecture": {
+   "style": "<str>",
+   "messaging": "<str>",
+   "persistence": "<str>",
+   "deployment": "<str>",
+   "patterns": [
+    "<str>"
+   ]
+  },
+  "error_vocabulary": [
+   {
+    "exception": "<str>",
+    "intent": "<str>",
+    "uc1_use": "<str>"
+   }
+  ],
+  "error_note": "<str>",
+  "components": [
+   {
+    "id": "<str>",
+    "name": "<str>",
+    "layer": "<str>",
+    "kind": "<str>",
+    "tagline": "<str>",
+    "description": "<str>",
+    "responsibilities": [
+     "<str>"
+    ],
+    "stories": [
+     "<str>"
+    ],
+    "legacy_rules": [
+     "<str>"
+    ],
+    "ber": [
+     "<str>"
+    ],
+    "source_refs": [
+     "<str>"
+    ]
+   }
+  ],
+  "messaging": [
+   {
+    "direction": "<str>",
+    "producer": "<str>",
+    "queue": "<str>",
+    "payload": "<str>",
+    "consumer": "<str>"
+   }
+  ],
+  "conventions_to_decide": [
+   "<str>"
+  ]
+ },
+ "ber": {
+  "title": "<str>",
+  "subtitle": "<str>",
+  "target_component": "<str>",
+  "legacy_counterpart": "<str>",
+  "status": "<str>",
+  "overview": "<str>",
+  "summary_counts": [
+   {
+    "class": "<str>",
+    "count": "<int>"
+   }
+  ],
+  "bottom_line": "<str>",
+  "residual_sme_check": "<str>",
+  "classifications": [
+   {
+    "id": "<str>",
+    "behavior": "<str>",
+    "class": "<str>",
+    "proven_by": "<str>",
+    "story": "<str>",
+    "legacy_rules": [
+     "<str>"
+    ],
+    "target_component": "<str>",
+    "detail": "<str>"
+   }
+  ]
+ }
+}
